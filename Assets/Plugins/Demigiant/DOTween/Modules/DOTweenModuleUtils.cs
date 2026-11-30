@@ -23,6 +23,11 @@ namespace DG.Tweening
     /// - DOTWEEN_TMP ► TextMesh Pro
     /// - DOTWEEN_TK2D ► 2D Toolkit
     /// </summary>
+    // 注意：DOTweenComponent.Awake 会按字符串 "DG.Tweening.DOTweenModuleUtils" + 方法名 "Init" 反射调用本类。
+    // 混淆器若改名或生成同名诱饵类，会导致 GetMethod 返回 null、Invoke 空指针崩溃，故整体豁免。
+    [OPS.Obfuscator.Attribute.DoNotObfuscateClass]
+    [OPS.Obfuscator.Attribute.DoNotUseClassForFakeCode]
+    [OPS.Obfuscator.Attribute.DoNotObfuscateMethodBody]
 	public static class DOTweenModuleUtils
     {
         static bool _initialized;
@@ -82,6 +87,8 @@ namespace DG.Tweening
         // ███ INTERNAL CLASSES ████████████████████████████████████████████████████████████████████████████████████████████████
         // █████████████████████████████████████████████████████████████████████████████████████████████████████████████████████
 
+        [OPS.Obfuscator.Attribute.DoNotObfuscateClass]
+        [OPS.Obfuscator.Attribute.DoNotUseClassForFakeCode]
         public static class Physics
         {
             // Called via DOTweenExternalCommand callback

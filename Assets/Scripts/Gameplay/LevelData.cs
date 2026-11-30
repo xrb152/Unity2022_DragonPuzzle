@@ -1,6 +1,8 @@
 using UnityEngine;
 using RescuePrincess.Managers;
 
+[OPS.Obfuscator.Attribute.DoNotObfuscateClass]
+[OPS.Obfuscator.Attribute.DoNotUseClassForFakeCode]
 [CreateAssetMenu(fileName = "LevelData", menuName = "Game/Level Data")]
 public class LevelData : ScriptableObject
 {

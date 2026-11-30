@@ -5,11 +5,11 @@ format: RGBA8888
 filter: Linear,Linear
 repeat: none
 0
-  rotate: true
-  xy: 231, 685
-  size: 58, 65
+  rotate: false
+  xy: 302, 760
+  size: 76, 67
   orig: 60, 67
-  offset: 1, 1
+  offset: -8, 0
   index: -1
 base
   rotate: false
@@ -26,11 +26,11 @@ cham
   offset: 1, 1
   index: -1
 d
-  rotate: true
-  xy: 231, 563
-  size: 49, 63
+  rotate: false
+  xy: 302, 691
+  size: 77, 65
   orig: 51, 65
-  offset: 1, 1
+  offset: -13, 0
   index: -1
 e
   rotate: false
@@ -55,17 +55,17 @@ frame
   index: -1
 l
   rotate: false
-  xy: 337, 1069
-  size: 36, 64
+  xy: 302, 551
+  size: 76, 66
   orig: 38, 66
-  offset: 1, 1
+  offset: -19, 0
   index: -1
 l2
   rotate: false
-  xy: 337, 1069
-  size: 36, 64
+  xy: 302, 621
+  size: 76, 66
   orig: 38, 66
-  offset: 1, 1
+  offset: -19, 0
   index: -1
 light
   rotate: false
@@ -82,11 +82,11 @@ muiten
   offset: 1, 1
   index: -1
 n2
-  rotate: true
-  xy: 231, 614
-  size: 50, 63
+  rotate: false
+  xy: 302, 831
+  size: 76, 65
   orig: 52, 65
-  offset: 1, 1
+  offset: -12, 0
   index: -1
 star
   rotate: true
@@ -117,9 +117,9 @@ w
   offset: 1, 1
   index: -1
 welldone
-  rotate: true
-  xy: 302, 551
-  size: 516, 76
+  rotate: false
+  xy: 302, 900
+  size: 76, 66
   orig: 518, 78
-  offset: 1, 1
+  offset: 221, 6
   index: -1

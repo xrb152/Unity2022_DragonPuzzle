@@ -528,7 +528,7 @@ namespace RescuePrincess.Gameplay
             if (finalTarget == null)
             {
                 Debug.LogWarning("No EMPTY cannon slot found! Cannot move ColorBox.");
-                GameManager.Instance.UIManager.notifyUI.ShowNotify("No EMPTY cannon slots found!", true, 2f);
+                GameManager.Instance.UIManager.notifyUI.ShowNotify("没有空余的炮台槽位！", true, 2f);
                 return;
             }
 

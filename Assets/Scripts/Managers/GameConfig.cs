@@ -2,6 +2,8 @@ using UnityEngine;
 
 namespace RescuePrincess.Managers
 {
+    [OPS.Obfuscator.Attribute.DoNotObfuscateClass]
+    [OPS.Obfuscator.Attribute.DoNotUseClassForFakeCode]
     [CreateAssetMenu(fileName = "GameConfig", menuName = "RescuePrincess/Game Config")]
     public class GameConfig : ScriptableObject
     {

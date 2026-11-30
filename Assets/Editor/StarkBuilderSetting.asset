@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   tag: 0
   wasmResourceUrl: http://
-  OutputDir: D:\ZhiYeProject\Unity2022_DragonPuzzle\tt-minigame
+  OutputDir: D:\Unity\UnityProject\ZhiYeGames\games\Unity2022_DragonPuzzle\tt-minigame
   useByteAudioAPI: 0
   wasmMemorySize: 128
   isWebGL2: 0
@@ -52,10 +52,10 @@ MonoBehaviour:
   NativeWhiteListRegex:
   - com.bytedance.starksdk
   - _Backup~
-  _appId: tt1ede686380a0448002
+  _appId: tt646f12d2fa1d902402
   version: 
   autoVersion: 0
-  _webglPackagePath: D:\ZhiYeProject\Unity2022_DragonPuzzle\tt-minigame\tt-minigame
+  _webglPackagePath: D:\Unity\UnityProject\ZhiYeGames\games\Unity2022_DragonPuzzle\tt-minigame\tt-minigame
   _orientation: 0
   _iOSPerformancePlus: 0
   _menuButtonStyle: 0

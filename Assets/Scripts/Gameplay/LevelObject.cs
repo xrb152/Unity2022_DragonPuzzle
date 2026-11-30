@@ -38,8 +38,19 @@ namespace RescuePrincess.Gameplay
         /// </summary>
         public IReadOnlyList<BodySegment> GetTargetsInRange()
         {
-            // Chỉ trả về các segment còn active
-            return targetsInRange.FindAll(seg => seg != null && seg.gameObject.activeInHierarchy);
+            // Không dùng lambda / FindAll: tren IL2CPP + dong goi bi xao tron, lop closure
+            // do compiler sinh ra (<>c) nem ArgumentException:
+            // "Delegate to an instance method cannot have null 'this'" khi static ctor chay.
+            List<BodySegment> result = new List<BodySegment>();
+            for (int i = 0; i < targetsInRange.Count; i++)
+            {
+                BodySegment seg = targetsInRange[i];
+                if (seg != null && seg.gameObject.activeInHierarchy)
+                {
+                    result.Add(seg);
+                }
+            }
+            return result;
         }
 
         void Awake()
@@ -448,7 +459,7 @@ namespace RescuePrincess.Gameplay
             }
 
             // Sắp xếp các slot theo index
-            cannonSlots.Sort((a, b) => ExtractCannonIndex(a.name).CompareTo(ExtractCannonIndex(b.name)));
+            SortCannonSlotsByIndex();
             
             Debug.Log($"Tự động spawn {cannonSlots.Count} cannon slots trong một hàng ngang");
         }
@@ -562,7 +573,30 @@ namespace RescuePrincess.Gameplay
         {
             cannonSlots.Clear();
             cannonSlots.AddRange(GetComponentsInChildren<CannonSlot>(true));
-            cannonSlots.Sort((a, b) => ExtractCannonIndex(a.name).CompareTo(ExtractCannonIndex(b.name)));
+            SortCannonSlotsByIndex();
+        }
+
+        /// <summary>
+        /// Sap xep cannonSlots theo so thu tu o cuoi ten.
+        /// Khong dung Sort(lambda): lambda sinh ra lop closure <>c, gay loi tren IL2CPP.
+        /// </summary>
+        private void SortCannonSlotsByIndex()
+        {
+            for (int i = 1; i < cannonSlots.Count; i++)
+            {
+                CannonSlot current = cannonSlots[i];
+                int currentIndex = current == null ? int.MaxValue : ExtractCannonIndex(current.name);
+                int j = i - 1;
+                while (j >= 0)
+                {
+                    CannonSlot prev = cannonSlots[j];
+                    int prevIndex = prev == null ? int.MaxValue : ExtractCannonIndex(prev.name);
+                    if (prevIndex <= currentIndex) break;
+                    cannonSlots[j + 1] = cannonSlots[j];
+                    j--;
+                }
+                cannonSlots[j + 1] = current;
+            }
         }
 
         /// <summary>

@@ -3,6 +3,8 @@ using System.Collections.Generic;
 
 namespace RescuePrincess.Managers
 {
+    [OPS.Obfuscator.Attribute.DoNotObfuscateClass]
+    [OPS.Obfuscator.Attribute.DoNotUseClassForFakeCode]
     [System.Serializable]
     public class ColorData
     {
@@ -55,6 +57,8 @@ namespace RescuePrincess.Managers
         Cyan
     }
 
+    [OPS.Obfuscator.Attribute.DoNotObfuscateClass]
+    [OPS.Obfuscator.Attribute.DoNotUseClassForFakeCode]
     [CreateAssetMenu(fileName = "ColorConfig", menuName = "RescuePrincess/Color Config")]
     public class ColorConfig : ScriptableObject
     {
